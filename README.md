@@ -1,4 +1,5 @@
 # AI Fake Resume Detector
+**Live demo:** https://ai-fake-resume-detector.onrender.com (free hosting, so the first load can take about a minute)
 
 A machine-learning tool that checks how trustworthy a resume looks. Upload a resume PDF and get a quality report with an authenticity score, job-description relevance, completeness, a duplicate-content check and actionable feedback.
 ![App screenshot](app-screenshot.png.png)
