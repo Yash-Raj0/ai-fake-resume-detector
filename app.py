@@ -125,6 +125,7 @@ def read_pdf(file_storage):
 
 # ---------- Web app ----------
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024   # reject uploads above 5 MB
 
 PAGE = """
 <!doctype html>
@@ -137,6 +138,7 @@ PAGE = """
   <p>Job description (optional):<br><textarea name=jd rows=6 cols=70></textarea></p>
   <input type=submit value=Analyze>
 </form>
+<p><small>Uploaded files are processed in memory and are not stored. Please do not upload documents with sensitive personal data.</small></p>
 {% if r %}
 <hr>
 <h2>Report</h2>
@@ -208,6 +210,11 @@ def index():
                       completeness=completeness, dup=dup, quality=quality,
                       missing=", ".join(missing_list) or "None", feedback=feedback, error=None)
     return render_template_string(PAGE, r=result)
+
+
+@app.errorhandler(413)
+def too_large(e):
+    return render_template_string(PAGE, r={"error": "File too large (maximum 5 MB)."}), 413
 
 
 if __name__ == "__main__":
